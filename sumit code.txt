@@ -1,0 +1,258 @@
+import { useState, useEffect } from 'react';
+
+const PersonalWebsite = () => {
+  const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+      
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          setActiveSection(section.id);
+        }
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Header */}
+      <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-background/90 backdrop-blur-sm shadow-sm' : 'bg-transparent'
+      }`}>
+        <nav className="container mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <div className="text-xl font-bold text-primary">John Doe</div>
+            <div className="hidden md:flex space-x-8">
+              {['home', 'about', 'portfolio', 'contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className={`transition-colors duration-200 ${
+                    activeSection === item
+                      ? 'text-primary font-medium'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </button>
+              ))}
+            </div>
+            <button className="md:hidden p-2 text-muted-foreground hover:text-foreground">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section id="home" className="min-h-screen flex items-center justify-center pt-20 pb-16">
+        <div className="container mx-auto px-6 text-center">
+          <div className="max-w-4xl mx-auto">
+            <div className="w-32 h-32 mx-auto mb-8 rounded-full overflow-hidden border-4 border-primary/20">
+              <img 
+                src="https://placeholder-image-service.onrender.com/image/400x400?prompt=Professional headshot of a smiling software developer with friendly expression and modern background&id=c104e640-f147-43bd-93c4-f9b703136968"
+                alt="Professional headshot of John Doe, a software developer with a friendly smile"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-foreground">
+              Hi, I'm <span className="text-primary">John Doe</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-muted-foreground mb-8">
+              Full Stack Developer & UI/UX Enthusiast
+            </p>
+            <div className="flex justify-center space-x-4">
+              <button 
+                onClick={() => scrollToSection('portfolio')}
+                className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"
+              >
+                View My Work
+              </button>
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="border border-border px-8 py-3 rounded-lg font-medium hover:bg-accent transition-colors"
+              >
+                Get In Touch
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-foreground">About Me</h2>
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div>
+                <img 
+                  src="https://placeholder-image-service.onrender.com/image/500x400?prompt=Developer working on laptop in modern workspace with coffee and plants&id=c104e640-f147-43bd-93c4-f9b703136968"
+                  alt="Developer working on laptop in a modern workspace environment with coffee and plants"
+                  className="rounded-lg shadow-lg w-full"
+                />
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold mb-4 text-foreground">My Journey</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  I'm a passionate full-stack developer with over 5 years of experience creating 
+                  digital solutions that make a difference. I specialize in React, TypeScript, 
+                  and modern web technologies that help businesses grow and users enjoy seamless experiences.
+                </p>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  When I'm not coding, you'll find me exploring new technologies, contributing to 
+                  open-source projects, or enjoying outdoor adventures that keep me inspired and creative.
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  {['React', 'TypeScript', 'Node.js', 'Python'].map((skill) => (
+                    <div key={skill} className="bg-accent/50 px-4 py-2 rounded text-center">
+                      <span className="text-foreground">{skill}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section id="portfolio" className="py-20">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-foreground">My Work</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Portfolio Item 1 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+              <img 
+                src="https://placeholder-image-service.onrender.com/image/600x400?prompt=E-commerce website dashboard with product listings and analytics&id=c104e640-f147-43bd-93c4-f9b703136968"
+                alt="E-commerce website dashboard showing product listings and sales analytics"
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold mb-2 text-foreground">E-Commerce Platform</h3>
+                <p className="text-muted-foreground mb-4">
+                  A modern e-commerce solution built with React and Node.js
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">React</span>
+                  <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">Node.js</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Portfolio Item 2 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+              <img 
+                src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Mobile app interface with clean design and user profile&id=c104e640-f147-43bd-93c4-f9b703136968"
+                alt="Mobile application interface showing clean design with user profile and navigation"
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold mb-2 text-foreground">Fitness App</h3>
+                <p className="text-muted-foreground mb-4">
+                  Mobile fitness tracking application with personalized workouts
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">React Native</span>
+                  <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">Firebase</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Portfolio Item 3 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+              <img 
+                src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Data visualization dashboard with charts and metrics&id=c104e640-f147-43bd-93c4-f9b703136968"
+                alt="Data visualization dashboard displaying various charts, graphs, and business metrics"
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold mb-2 text-foreground">Analytics Dashboard</h3>
+                <p className="text-muted-foreground mb-4">
+                  Real-time data visualization platform for business intelligence
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">Vue.js</span>
+                  <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">D3.js</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Let's Work Together</h2>
+            <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
+              I'm always interested in new opportunities and exciting projects. 
+              Feel free to reach out if you'd like to collaborate!
+            </p>
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              <div className="bg-card p-6 rounded-lg">
+                <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mb-4 mx-auto">
+                  <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 className="font-semibold mb-2 text-foreground">Email</h3>
+                <p className="text-muted-foreground">john@example.com</p>
+              </div>
+              <div className="bg-card p-6 rounded-lg">
+                <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mb-4 mx-auto">
+                  <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <h3 className="font-semibold mb-2 text-foreground">LinkedIn</h3>
+                <p className="text-muted-foreground">/in/johndoe</p>
+              </div>
+              <div className="bg-card p-6 rounded-lg">
+                <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mb-4 mx-auto">
+                  <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <h3 className="font-semibold mb-2 text-foreground">GitHub</h3>
+                <p className="text-muted-foreground">@johndoe</p>
+              </div>
+            </div>
+            <button className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors">
+              Send Message
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-background border-t border-border py-8">
+        <div className="container mx-auto px-6 text-center">
+          <p className="text-muted-foreground">
+            © 2024 John Doe. Built with React and Tailwind CSS.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default PersonalWebsite;
